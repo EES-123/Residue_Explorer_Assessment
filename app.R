@@ -665,9 +665,7 @@ observeEvent(input$goButton, {
     plot_reset()
     req(master_data())
     product_name <- names(master_data()[2])
-    print(head(master_data()))
     df <- master_data() %>% dplyr::filter( .data[[product_name]] > 0 ) 
-    print(head(df))
     dens_plot <- df %>% ggplot(aes(x= .data[[product_name]])) +
           geom_density_interactive(
             fill="#2F7F7B", color="#FFF8EE", alpha=0.8)+
